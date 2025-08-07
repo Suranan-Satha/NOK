@@ -17,6 +17,8 @@ public class GameManager : MonoBehaviour
     private float initialPipeSpeed = 5f;
     public float speedIncreaseAmount = 0.2f;
 
+    private int score = 0;
+
     private void Awake()
     {
         if (instance == null)
@@ -31,11 +33,9 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        
         gameOverTextUi.gameObject.SetActive(false);
         playButton.gameObject.SetActive(false);
 
-        
         if (isRestarting)
         {
             
@@ -48,6 +48,8 @@ public class GameManager : MonoBehaviour
             Debug.Log("Game Started");
             Pause();
         }
+
+        scoreTextUi.text = score.ToString();
     }
 
     public void Pause()
@@ -67,12 +69,16 @@ public class GameManager : MonoBehaviour
 
     public void IncreaseScore()
     {
-        int currentScore = int.Parse(scoreTextUi.text);
-        currentScore++;
-        scoreTextUi.text = currentScore.ToString();
+        score++; 
+        scoreTextUi.text = score.ToString();
 
         pipeSpeed += speedIncreaseAmount;
-        Debug.Log("Score: " + currentScore + ", New Pipe Speed: " + pipeSpeed);
+        Debug.Log("Score: " + score + ", New Pipe Speed: " + pipeSpeed);
+
+        if (score % 5 == 0 && pipCreator.spawnTime > 0.8f)
+        {
+            pipCreator.spawnTime -= 0.3f;
+        }
     }
 
     public void GameOver()
@@ -80,7 +86,6 @@ public class GameManager : MonoBehaviour
         Debug.Log("Game Over");
         
         gameOverTextUi.gameObject.SetActive(true);
-        playButton.gameObject.SetActive(true);
         Pause();
     }
 }
